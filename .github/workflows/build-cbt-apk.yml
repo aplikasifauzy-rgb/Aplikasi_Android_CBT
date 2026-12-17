@@ -1,4 +1,4 @@
-name: Build SAPA MTs/SMP CBT Offline APK
+name: Build SAPA MTs/SMP CBT Offline (APK & AAB)
 
 on:
   push:
@@ -6,12 +6,20 @@ on:
   workflow_dispatch:
     inputs:
       cbt_url:
-        description: 'https://aplikasifauzy-rgb.github.io/sapa_MTs_SMP/cbt.html'
+        description: 'URL lengkap cbt.html SAPA MTs/SMP Anda (GitHub Pages)'
         required: true
-        default: 'https://aplikasifauzy-rgb.github.io/sapa_MTs_SMP/cbt.html'
+        default: 'https://USERNAME.github.io/sapa-mts-smp/cbt.html'
+      build_format:
+        description: 'Format Output (apk = siap instal langsung, aab = Android App Bundle untuk Play Store)'
+        required: true
+        default: 'apk'
+        type: choice
+        options:
+          - apk
+          - aab
 
 jobs:
-  build-apk:
+  build-android:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Source Code
@@ -29,13 +37,27 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
+        if: ${{ github.event.inputs.build_format != 'aab' }}
         run: |
-          CBT_LINK="${{ github.event.inputs.cbt_url || 'https://aplikasifauzy-rgb.github.io/sapa_MTs_SMP/cbt.html' }}"
-          echo "Building APK pointing to: $CBT_LINK"
+          CBT_LINK="${{ github.event.inputs.cbt_url || 'https://USERNAME.github.io/sapa-mts-smp/cbt.html' }}"
           gradle assembleDebug -PCBT_URL="$CBT_LINK"
 
+      - name: Build Release AAB (Play Store)
+        if: ${{ github.event.inputs.build_format == 'aab' }}
+        run: |
+          CBT_LINK="${{ github.event.inputs.cbt_url || 'https://USERNAME.github.io/sapa-mts-smp/cbt.html' }}"
+          gradle bundleRelease -PCBT_URL="$CBT_LINK"
+
       - name: Upload APK Artifact
+        if: ${{ github.event.inputs.build_format != 'aab' }}
         uses: actions/upload-artifact@v4
         with:
-          name: SAPA_MTs_SMP_CBT_Offline_APK
+          name: SAPA_MTs_SMP_CBT_v2_1_APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload AAB Artifact (Play Store)
+        if: ${{ github.event.inputs.build_format == 'aab' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: SAPA_MTs_SMP_CBT_v2_1_PlayStore_AAB
+          path: app/build/outputs/bundle/release/app-release.aab

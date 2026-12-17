@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       cbt_url:
-        description: 'URL lengkap cbt.html SAPA MTs/SMP Anda (GitHub Pages)'
+        description: 'https://aplikasifauzy-rgb.github.io/sapa_MTs_SMP/cbt.html'
         required: true
-        default: 'https://USERNAME.github.io/sapa-mts-smp/cbt.html'
+        default: 'https://aplikasifauzy-rgb.github.io/sapa_MTs_SMP/cbt.html'
       build_format:
         description: 'Format Output (apk = siap instal langsung, aab = Android App Bundle untuk Play Store)'
         required: true
@@ -39,13 +39,13 @@ jobs:
       - name: Build Debug APK
         if: ${{ github.event.inputs.build_format != 'aab' }}
         run: |
-          CBT_LINK="${{ github.event.inputs.cbt_url || 'https://USERNAME.github.io/sapa-mts-smp/cbt.html' }}"
+          CBT_LINK="${{ github.event.inputs.cbt_url || 'https://aplikasifauzy-rgb.github.io/sapa_MTs_SMP/cbt.html' }}"
           gradle assembleDebug -PCBT_URL="$CBT_LINK"
 
       - name: Build Release AAB (Play Store)
         if: ${{ github.event.inputs.build_format == 'aab' }}
         run: |
-          CBT_LINK="${{ github.event.inputs.cbt_url || 'https://USERNAME.github.io/sapa-mts-smp/cbt.html' }}"
+          CBT_LINK="${{ github.event.inputs.cbt_url || 'https://aplikasifauzy-rgb.github.io/sapa_MTs_SMP/cbt.html' }}"
           gradle bundleRelease -PCBT_URL="$CBT_LINK"
 
       - name: Upload APK Artifact

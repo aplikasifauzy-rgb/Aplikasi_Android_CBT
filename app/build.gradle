@@ -5,14 +5,14 @@ plugins {
 
 android {
     namespace 'id.sapagreged.cbt'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId "id.sapagreged.cbt"
-        minSdk 24
-        targetSdk 34
-        versionCode 1
-        versionName "1.1-MTsSMP"
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName "2.1-BlackGold"
 
         def url = project.hasProperty('CBT_URL') ? project.property('CBT_URL') : "https://USERNAME.github.io/sapa-mts-smp/cbt.html"
         buildConfigField "String", "CBT_URL", "\"${url}\""

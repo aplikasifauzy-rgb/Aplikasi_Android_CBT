@@ -52,7 +52,7 @@ class MainActivity : AppCompatActivity() {
             domStorageEnabled = true
             databaseEnabled = true
             allowFileAccess = false
-            cacheMode = WebSettings.LOAD_DEFAULT
+            cacheMode = if (checkIsOffline()) WebSettings.LOAD_CACHE_ELSE_NETWORK else WebSettings.LOAD_DEFAULT
         }
         webView.webChromeClient = WebChromeClient()
         webView.webViewClient = WebViewClient()
@@ -88,6 +88,7 @@ class MainActivity : AppCompatActivity() {
     private fun notifyWebNetwork() {
         val offline = checkIsOffline()
         runOnUiThread {
+            webView.settings.cacheMode = if (offline) WebSettings.LOAD_CACHE_ELSE_NETWORK else WebSettings.LOAD_DEFAULT
             webView.evaluateJavascript(
                 "window.onNativeNetworkChange && window.onNativeNetworkChange($offline);",
                 null

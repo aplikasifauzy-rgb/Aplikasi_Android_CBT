@@ -1,0 +1,45 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'id.sapagreged.cbt'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "id.sapagreged.cbt"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.1-MTsSMP"
+
+        def url = project.hasProperty('CBT_URL') ? project.property('CBT_URL') : "https://USERNAME.github.io/sapa-mts-smp/cbt.html"
+        buildConfigField "String", "CBT_URL", "\"${url}\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity-ktx:1.9.2'
+    implementation 'androidx.core:core-ktx:1.13.1'
+}
